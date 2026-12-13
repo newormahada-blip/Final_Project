@@ -11,3 +11,7 @@ known_businesses/business_types.txt
 excel outputs/
 mhb/candidates.json
 !tools/neighborhoods/data/municipal_streets_2020.xlsx
+
+# Routine run state (survives a context summary; never committed)
+run_state.json
+run_log.md
