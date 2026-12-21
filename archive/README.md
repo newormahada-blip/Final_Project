@@ -19,3 +19,8 @@
   2. **Nothing lost when cut:** after EVERY address the draft gets the Excel plus the full summary, written as if the run ended right there, and the index is pushed (STEP 3 runs after every address instead of every 3). So the last checkpoint is the report, and at most one half-searched address is searched again by the next run. The next run renames the cut run's draft to "דוח נכסים לתאריך:… (ריצה שהסתיימה במגבלת השימוש …)".
   3. **Survives a context summary:** the run state (draft id, next index, counters) is kept in `run_state.json` and the per-address log in `run_log.md` (both git-ignored), and the agent resumes from them after a summary instead of from memory.
   To go back, paste `prompt_2026-11-25.txt` into the routine.
+- `game-routine/prompt_2026-12-21.txt` — **balanced budget** (the "use the whole budget" version left no Claude usage for developing the site):
+  1. **Stop limits again, higher:** 25 addresses / 250 search calls / 100 new businesses, then a proper FINISH.
+  2. **Search economy:** `max_results=10`, read snippets first and open a page only when the snippet doesn't settle street + house number, at most 2 expansion rounds after the base set (an address where round 2 still finds new businesses is flagged "כתובת עשירה" in the log), 1 neighborhood query instead of 2.
+  3. **Cheap checkpoints:** the index is still pushed after every address, but the draft is updated only after an address with a new business or every 3 addresses, with a short body. The long sections (יומן מיצוי etc.) are kept in `run_log.md` and written into the draft only in FINISH.
+  Routine settings that are not in the prompt (set them in the routine itself): run it twice a day at hours the site isn't being developed, and consider Sonnet instead of Opus.
